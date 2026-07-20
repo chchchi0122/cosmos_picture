@@ -1,0 +1,60 @@
+{
+  "description": "通用版環境與天候轉換。保留原始構圖、主體、物件與顏色，只調整光線、天候與氛圍；如果原圖沒有天空，不要硬補天空。",
+  "defaults": {
+    "seed": 42,
+    "num_steps": 20,
+    "num_video_frames_per_chunk": 1,
+    "max_frames": 1,
+    "control": "edge"
+  },
+  "variants": [
+    {
+      "name": "clear_dawn",
+      "prompt": "Edit the same scene in clear dawn light. Preserve the exact camera position, composition, perspective, subject placement, object identities, and original colors. Only adjust lighting and atmosphere to a clear dawn look with soft warm light, gentle shadows, and realistic contrast. If sky is visible, keep it natural; if no sky is visible, do not invent one. Do not recolor people, structures, clothing, ground, or any other object. No added objects, no removed objects."
+    },
+    {
+      "name": "clear_noon",
+      "prompt": "Edit the same scene in clear noon light. Preserve the exact camera position, composition, perspective, subject placement, object identities, and original colors. Only adjust lighting and atmosphere to a bright clear noon look with direct sunlight, crisp shadows, and strong visibility. If sky is visible, keep it natural; if no sky is visible, do not invent one. Do not recolor people, structures, clothing, ground, or any other object. No added objects, no removed objects."
+    },
+    {
+      "name": "clear_dusk",
+      "prompt": "Edit the same scene in clear dusk light. Preserve the exact camera position, composition, perspective, subject placement, object identities, and original colors. Only adjust lighting and atmosphere to a warm clear dusk look with longer shadows, softer highlights, and slightly lower contrast. If sky is visible, keep it natural; if no sky is visible, do not invent one. Do not recolor people, structures, clothing, ground, or any other object. No added objects, no removed objects."
+    },
+    {
+      "name": "clear_night",
+      "prompt": "Edit the same scene into a clear night scene. Preserve the exact camera position, composition, perspective, subject placement, object identities, and original colors as much as possible. Only adjust lighting and atmosphere to a true night look with dark ambient light, moonlight or practical lights, and realistic night shadows. If sky is visible, keep it natural; if no sky is visible, do not invent one. Do not recolor people, structures, clothing, ground, or any other object. No added objects, no removed objects."
+    },
+    {
+      "name": "cloudy_dawn",
+      "prompt": "Edit the same scene in cloudy dawn light. Preserve the exact camera position, composition, perspective, subject placement, object identities, and original colors. Only adjust lighting and atmosphere to a cloudy dawn look with soft diffuse light, gentle contrast, and cool early-morning tones. If sky is visible, keep it natural; if no sky is visible, do not invent one. Do not recolor people, structures, clothing, ground, or any other object. No added objects, no removed objects."
+    },
+    {
+      "name": "cloudy_noon",
+      "prompt": "Edit the same scene in cloudy noon light. Preserve the exact camera position, composition, perspective, subject placement, object identities, and original colors. Only adjust lighting and atmosphere to a bright cloudy noon look with soft diffuse light, clean visibility, and muted shadows. If sky is visible, keep it natural; if no sky is visible, do not invent one. Do not recolor people, structures, clothing, ground, or any other object. No added objects, no removed objects."
+    },
+    {
+      "name": "cloudy_dusk",
+      "prompt": "Edit the same scene in cloudy dusk light. Preserve the exact camera position, composition, perspective, subject placement, object identities, and original colors. Only adjust lighting and atmosphere to a cloudy dusk look with soft warm-gray light, longer shadows, and gentle contrast. If sky is visible, keep it natural; if no sky is visible, do not invent one. Do not recolor people, structures, clothing, ground, or any other object. No added objects, no removed objects."
+    },
+    {
+      "name": "cloudy_night",
+      "prompt": "Edit the same scene into a cloudy night scene. Preserve the exact camera position, composition, perspective, subject placement, object identities, and original colors as much as possible. Only adjust lighting and atmosphere to a cloudy night look with low ambient light, darker skies, and practical lights or faint moonlight. If sky is visible, keep it natural; if no sky is visible, do not invent one. Do not recolor people, structures, clothing, ground, or any other object. No added objects, no removed objects."
+    },
+    {
+      "name": "rainy_dawn",
+      "prompt": "Edit the same scene in rainy dawn conditions. Preserve the exact camera position, composition, perspective, subject placement, object identities, and original colors. Only adjust lighting and atmosphere to a rainy dawn look with wet surfaces, soft overcast light, light rain, and slightly muted contrast. If sky is visible, keep it natural; if no sky is visible, do not invent one. Do not recolor people, structures, clothing, ground, or any other object. No added objects, no removed objects."
+    },
+    {
+      "name": "rainy_noon",
+      "prompt": "Edit the same scene in rainy noon conditions. Preserve the exact camera position, composition, perspective, subject placement, object identities, and original colors. Only adjust lighting and atmosphere to a rainy daytime look with wet surfaces, gray clouds, soft reflections, and realistic rain. If sky is visible, keep it natural; if no sky is visible, do not invent one. Do not recolor people, structures, clothing, ground, or any other object. No added objects, no removed objects."
+    },
+    {
+      "name": "rainy_dusk",
+      "prompt": "Edit the same scene in rainy dusk conditions. Preserve the exact camera position, composition, perspective, subject placement, object identities, and original colors. Only adjust lighting and atmosphere to a rainy dusk look with wet surfaces, dim warm-gray light, soft reflections, and low contrast. If sky is visible, keep it natural; if no sky is visible, do not invent one. Do not recolor people, structures, clothing, ground, or any other object. No added objects, no removed objects."
+    },
+    {
+      "name": "rainy_night",
+      "prompt": "Edit the same scene into a rainy night scene. Preserve the exact camera position, composition, perspective, subject placement, object identities, and original colors as much as possible. Only adjust lighting and atmosphere to a rainy night look with dark ambient light, wet reflective surfaces, practical lights, and visible rain. If sky is visible, keep it natural; if no sky is visible, do not invent one. Do not recolor people, structures, clothing, ground, or any other object. No added objects, no removed objects."
+    }
+  ]
+}
