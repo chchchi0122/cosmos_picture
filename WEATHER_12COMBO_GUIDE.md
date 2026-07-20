@@ -6,7 +6,7 @@ This guide documents the exact workflow we used to run Cosmos Transfer on a sing
 - 4 time periods: dawn, noon, dusk, night
 - Total outputs per input image: 12
 
-The workflow uses `auto/scripts/auto_pipeline.py` as a thin wrapper around `cosmos-transfer2.5` and `cosmos-predict2.5`.
+The workflow uses `scripts/auto_pipeline.py` as a thin wrapper around `cosmos-transfer2.5` and `cosmos-predict2.5`.
 
 ## What This Guide Covers
 
@@ -27,17 +27,17 @@ The workflow uses `auto/scripts/auto_pipeline.py` as a thin wrapper around `cosm
 
 ### Required Repositories
 
-This workflow assumes the following folders already exist side by side:
+This workflow assumes the following folders already exist side by side in the same workspace:
 
-- `cosmos-lab/auto`
+- `cosmos_picture`
 - `cosmos-predict2.5`
 - `cosmos-transfer2.5`
 
 Example layout:
 
 ```text
-/home/itri/Desktop/ccchang/cosmos-lab/
-  auto/
+workspace/
+  cosmos_picture/
   cosmos-predict2.5/
   cosmos-transfer2.5/
 ```
@@ -55,13 +55,13 @@ You do not need to create a new environment if those already exist.
 
 The pipeline expects:
 
-- `auto/templates/transfer/`
-- `auto/templates/predict/`
+- `templates/transfer/`
+- `templates/predict/`
 - `.hf-home/` for Hugging Face cache
 
 The pipeline also writes runs to:
 
-- `auto/runs/`
+- `runs/`
 
 ## Things You May Need To Install
 
@@ -85,16 +85,16 @@ nvidia-smi
 
 If the command shows your GPU model and driver version, the GPU is visible.
 
-Then check the Transfer virtual environment:
+Then check the Transfer virtual environment if you cloned the Cosmos repos beside this one:
 
 ```bash
-/home/itri/Desktop/ccchang/cosmos-lab/cosmos-transfer2.5/.venv/bin/python -V
+./cosmos-transfer2.5/.venv/bin/python -V
 ```
 
-And confirm the script exists:
+And confirm the script exists in this repo:
 
 ```bash
-ls /home/itri/Desktop/ccchang/cosmos-lab/auto/scripts/auto_pipeline.py
+ls scripts/auto_pipeline.py
 ```
 
 ## Input Image Preparation
@@ -117,15 +117,15 @@ You do not need to manually create `input_preprocessed.png`.
 
 ## Recommended Usage
 
-If you want the cleanest reproduction of our test process, use `auto_pipeline.py` directly from the repo root.
+If you want the cleanest reproduction of our test process, use `scripts/auto_pipeline.py` directly from the repo root.
 
 ### Run One Image Through Transfer
 
 This is the basic command:
 
 ```bash
-cd /home/itri/Desktop/ccchang/cosmos-lab/auto/runs
-python3 /home/itri/Desktop/ccchang/cosmos-lab/auto/scripts/auto_pipeline.py \
+cd /path/to/workspace/cosmos_picture
+python3 scripts/auto_pipeline.py \
   --input /path/to/your_input.png \
   --task environment_weather_12combo \
   --transfer on \
@@ -137,9 +137,9 @@ python3 /home/itri/Desktop/ccchang/cosmos-lab/auto/scripts/auto_pipeline.py \
 This is the same bridge image we used during testing:
 
 ```bash
-cd /home/itri/Desktop/ccchang/cosmos-lab/auto/runs
-python3 /home/itri/Desktop/ccchang/cosmos-lab/auto/scripts/auto_pipeline.py \
-  --input /home/itri/Desktop/ccchang/cosmos-lab/auto/runs/run_014_environment_weather_night_bridge_sky_input/input/original.png \
+cd /path/to/workspace/cosmos_picture
+python3 scripts/auto_pipeline.py \
+  --input /path/to/bridge_input.png \
   --task environment_weather_12combo \
   --transfer on \
   --predict off
@@ -150,9 +150,9 @@ python3 /home/itri/Desktop/ccchang/cosmos-lab/auto/scripts/auto_pipeline.py \
 If you want to reproduce the human-focused input test:
 
 ```bash
-cd /home/itri/Desktop/ccchang/cosmos-lab/auto/runs
-python3 /home/itri/Desktop/ccchang/cosmos-lab/auto/scripts/auto_pipeline.py \
-  --input /home/itri/Desktop/ccchang/cosmos-lab/auto/runs/run_016_environment_weather_crisp_human_site_photo/input/input_preprocessed.png \
+cd /path/to/workspace/cosmos_picture
+python3 scripts/auto_pipeline.py \
+  --input /path/to/human_input.png \
   --task environment_weather_12combo \
   --transfer on \
   --predict off
@@ -162,7 +162,7 @@ python3 /home/itri/Desktop/ccchang/cosmos-lab/auto/scripts/auto_pipeline.py \
 
 The 12-combo template is stored here:
 
-- `auto/templates/transfer/environment_weather_12combo.json`
+- `templates/transfer/environment_weather_12combo.json`
 
 It generates these 12 variants:
 
@@ -200,16 +200,16 @@ This matters because weather transfer can otherwise drift into:
 
 ## Output Structure
 
-Each run creates a new folder under `auto/runs/`, for example:
+Each run creates a new folder under `runs/`, for example:
 
 ```text
-auto/runs/run_018_environment_weather_12combo_original/
+runs/run_001_environment_weather_12combo_your_input/
 ```
 
 Inside you will see:
 
 ```text
-run_018_environment_weather_12combo_original/
+runs/run_001_environment_weather_12combo_your_input/
   input/
     original.png
     input_preprocessed.png
@@ -282,8 +282,8 @@ Predict is optional and off by default in our weather-transfer workflow.
 If you want to turn it on:
 
 ```bash
-cd /home/itri/Desktop/ccchang/cosmos-lab/auto/runs
-python3 /home/itri/Desktop/ccchang/cosmos-lab/auto/scripts/auto_pipeline.py \
+cd /path/to/workspace/cosmos_picture
+python3 scripts/auto_pipeline.py \
   --input /path/to/your_input.png \
   --task environment_weather_12combo \
   --transfer on \
@@ -292,7 +292,7 @@ python3 /home/itri/Desktop/ccchang/cosmos-lab/auto/scripts/auto_pipeline.py \
 
 Predict will use the template in:
 
-- `auto/templates/predict/simple_motion.json`
+- `templates/predict/simple_motion.json`
 
 ## Troubleshooting
 
@@ -334,7 +334,6 @@ The 12-combo workflow is deterministic at the script level in the sense that eac
 
 If you want to publish this on GitHub, a good follow-up is to include:
 
-- the `auto/templates/transfer/environment_weather_12combo.json` file
+- the `templates/transfer/environment_weather_12combo.json` file
 - a short README section describing the 12 variants
 - one or two example run folders excluded by `.gitignore`
-

@@ -1,0 +1,14 @@
+{
+  "description": "通用圖片生成影片模板。用於把 transfer 產出的圖片接成短影片。",
+  "defaults": {
+    "seed": 42,
+    "guidance": 5,
+    "num_output_frames": 77,
+    "num_steps": 30,
+    "enable_autoregressive": false,
+    "chunk_size": 77,
+    "chunk_overlap": 1
+  },
+  "prompt": "A realistic continuous video starting from the provided image. Preserve the same camera viewpoint, scene layout, main objects, lighting style, and physical consistency. Add subtle natural motion appropriate to the scene, such as small environmental movement, light changes, and realistic object stability. Avoid dramatic scene cuts.",
+  "negative_prompt": "melting, morphing, cloning, duplicated objects, camera movement, scene cuts, unrealistic physics, cartoon, CGI, extra people, low frame rate, severe distortion"
+}
