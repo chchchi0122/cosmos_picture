@@ -5,28 +5,29 @@
     "num_steps": 20,
     "num_video_frames_per_chunk": 1,
     "max_frames": 1,
-    "control": "edge"
+    "control": "edge",
+    "negative_prompt": "casual clothes, street clothes, fashion outfit, office wear, jeans, t-shirt, hoodie, sweatshirt, coat, jacket swap, wardrobe change, costume change, different outfit, sneakers, sandals, bare head, missing helmet, missing safety vest, missing harness, no PPE"
   },
   "variants": [
     {
       "name": "normal",
-      "prompt": "A realistic safety inspection photo of the same building lobby. Preserve the camera angle, floor, wall, lighting, glass facade, and overall layout. Show a normal red fire extinguisher correctly placed at its designated station, clean and unobstructed. No news logo, no watermark, no mosaic blur, no text overlay, no people, no fire, no smoke."
+      "prompt": "A realistic safety inspection photo of the same building lobby. Preserve the camera angle, floor, wall, lighting, glass facade, and overall layout. If people are present, preserve their original workwear and PPE exactly. Do not turn workwear into casual clothes. Show a normal red fire extinguisher correctly placed at its designated station, clean and unobstructed. No news logo, no watermark, no mosaic blur, no text overlay, no people, no fire, no smoke."
     },
     {
       "name": "rusted",
-      "prompt": "A realistic safety inspection photo of the same building lobby. Preserve the camera angle, floor, wall, lighting, glass facade, and overall layout. Show the red fire extinguisher at the designated station with visible rust, chipped paint, corrosion around the lower cylinder, handle, seams, and base ring. No news logo, no watermark, no mosaic blur, no text overlay, no people, no fire, no smoke."
+      "prompt": "A realistic safety inspection photo of the same building lobby. Preserve the camera angle, floor, wall, lighting, glass facade, and overall layout. If people are present, preserve their original workwear and PPE exactly. Do not turn workwear into casual clothes. Show the red fire extinguisher at the designated station with visible rust, chipped paint, corrosion around the lower cylinder, handle, seams, and base ring. No news logo, no watermark, no mosaic blur, no text overlay, no people, no fire, no smoke."
     },
     {
       "name": "deformed",
-      "prompt": "A realistic safety inspection photo of the same building lobby. Preserve the camera angle, floor, wall, lighting, glass facade, and overall layout. Show the red fire extinguisher at the designated station with a visibly dented and deformed cylinder body, warped label, and damaged lower body, while still recognizable as a fire extinguisher. No news logo, no watermark, no mosaic blur, no text overlay, no people, no fire, no smoke."
+      "prompt": "A realistic safety inspection photo of the same building lobby. Preserve the camera angle, floor, wall, lighting, glass facade, and overall layout. If people are present, preserve their original workwear and PPE exactly. Do not turn workwear into casual clothes. Show the red fire extinguisher at the designated station with a visibly dented and deformed cylinder body, warped label, and damaged lower body, while still recognizable as a fire extinguisher. No news logo, no watermark, no mosaic blur, no text overlay, no people, no fire, no smoke."
     },
     {
       "name": "not_in_designated_location",
-      "prompt": "A realistic safety inspection photo of the same building lobby. Preserve the camera angle, floor, wall, lighting, glass facade, and overall layout. The designated fire extinguisher stand and sign are visible, but the red extinguisher is placed away from the station on the nearby floor, clearly not returned to its assigned location. No news logo, no watermark, no mosaic blur, no text overlay, no people, no fire, no smoke."
+      "prompt": "A realistic safety inspection photo of the same building lobby. Preserve the camera angle, floor, wall, lighting, glass facade, and overall layout. If people are present, preserve their original workwear and PPE exactly. Do not turn workwear into casual clothes. The designated fire extinguisher stand and sign are visible, but the red extinguisher is placed away from the station on the nearby floor, clearly not returned to its assigned location. No news logo, no watermark, no mosaic blur, no text overlay, no people, no fire, no smoke."
     },
     {
       "name": "missing",
-      "prompt": "A realistic safety inspection photo of the same building lobby. Preserve the camera angle, floor, wall, lighting, glass facade, and overall layout. The designated fire extinguisher sign and empty stand or bracket are visible, but the fire extinguisher is completely missing. No extinguisher elsewhere in the image. No news logo, no watermark, no mosaic blur, no text overlay, no people, no fire, no smoke."
+      "prompt": "A realistic safety inspection photo of the same building lobby. Preserve the camera angle, floor, wall, lighting, glass facade, and overall layout. If people are present, preserve their original workwear and PPE exactly. Do not turn workwear into casual clothes. The designated fire extinguisher sign and empty stand or bracket are visible, but the fire extinguisher is completely missing. No extinguisher elsewhere in the image. No news logo, no watermark, no mosaic blur, no text overlay, no people, no fire, no smoke."
     }
   ]
 }

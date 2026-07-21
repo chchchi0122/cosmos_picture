@@ -120,15 +120,22 @@ def build_transfer_specs(
     variants = transfer_template.get("variants", [])
     if not variants:
         raise ValueError("Transfer template has no variants.")
+    default_negative_prompt = defaults.get("negative_prompt", "")
 
     specs = []
     for index, variant in enumerate(variants, start=1):
         variant_name = slugify(variant["name"])
         sample_name = f"{run_name}_{index:02d}_{variant_name}"
         control_name = defaults.get("control", "edge")
+        variant_negative_prompt = variant.get("negative_prompt", "")
+        if default_negative_prompt and variant_negative_prompt:
+            negative_prompt = f"{default_negative_prompt}. {variant_negative_prompt}"
+        else:
+            negative_prompt = variant_negative_prompt or default_negative_prompt
         spec = {
             "name": sample_name,
             "prompt": variant["prompt"],
+            "negative_prompt": negative_prompt,
             "video_path": str(processed_image),
             "num_video_frames_per_chunk": defaults.get("num_video_frames_per_chunk", 1),
             "max_frames": defaults.get("max_frames", 1),
