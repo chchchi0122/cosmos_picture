@@ -41,15 +41,15 @@ The workflow uses `scripts/auto_pipeline.py` as a thin wrapper around `cosmos-tr
 
 This workflow assumes the following folders already exist side by side:
 
-- `cosmos_picture`
+- `cosmos_picture_repo`
 - `cosmos-predict2.5`
 - `cosmos-transfer2.5`
 
 Example layout:
 
 ```text
-/home/itri/Desktop/ccchang/cosmos-lab/
-  cosmos_picture/
+/path/to/workspace/
+  cosmos_picture_repo/
   cosmos-predict2.5/
   cosmos-transfer2.5/
 ```
@@ -109,13 +109,13 @@ If the command shows your GPU model and driver version, the GPU is visible.
 Then check the Transfer virtual environment:
 
 ```bash
-/home/itri/Desktop/ccchang/cosmos-lab/cosmos-transfer2.5/.venv/bin/python -V
+/path/to/cosmos-lab/cosmos-transfer2.5/.venv/bin/python -V
 ```
 
 And confirm the wrapper script exists:
 
 ```bash
-ls /home/itri/Desktop/ccchang/cosmos_picture_repo/scripts/auto_pipeline.py
+ls /path/to/cosmos_picture_repo/scripts/auto_pipeline.py
 ```
 
 ## Input Image Preparation
@@ -154,7 +154,7 @@ The wrapper does these steps automatically:
 This is the basic command:
 
 ```bash
-cd /home/itri/Desktop/ccchang/cosmos-lab/cosmos_picture_repo
+cd /path/to/cosmos_picture_repo
 python3 scripts/auto_pipeline.py \
   --input /path/to/your_input.png \
   --task environment_weather_12combo \
@@ -167,9 +167,9 @@ python3 scripts/auto_pipeline.py \
 This is the same bridge image we used during testing:
 
 ```bash
-cd /home/itri/Desktop/ccchang/cosmos-lab/cosmos_picture_repo
+cd /path/to/cosmos_picture_repo
 python3 scripts/auto_pipeline.py \
-  --input /home/itri/Desktop/ccchang/cosmos-lab/cosmos_picture_repo/runs/run_014_environment_weather_night_bridge_sky_input/input/original.png \
+  --input /path/to/example_bridge_input.png \
   --task environment_weather_12combo \
   --transfer on \
   --predict off
@@ -180,9 +180,9 @@ python3 scripts/auto_pipeline.py \
 If you want to reproduce the human-focused input test:
 
 ```bash
-cd /home/itri/Desktop/ccchang/cosmos-lab/cosmos_picture_repo
+cd /path/to/cosmos_picture_repo
 python3 scripts/auto_pipeline.py \
-  --input /home/itri/Desktop/ccchang/cosmos-lab/cosmos_picture_repo/runs/run_016_environment_weather_crisp_human_site_photo/input/input_preprocessed.png \
+  --input /path/to/example_human_input.png \
   --task environment_weather_12combo \
   --transfer on \
   --predict off
@@ -312,7 +312,7 @@ Predict is optional and off by default in our weather-transfer workflow.
 If you want to turn it on:
 
 ```bash
-cd /home/itri/Desktop/ccchang/cosmos-lab/cosmos_picture_repo
+cd /path/to/cosmos_picture_repo
 python3 scripts/auto_pipeline.py \
   --input /path/to/your_input.png \
   --task environment_weather_12combo \

@@ -5,29 +5,28 @@
     "num_steps": 20,
     "num_video_frames_per_chunk": 1,
     "max_frames": 1,
-    "control": "edge",
-    "negative_prompt": "casual clothes, street clothes, fashion outfit, office wear, jeans, t-shirt, hoodie, sweatshirt, coat, jacket swap, wardrobe change, costume change, different outfit, sneakers, sandals, bare head, missing helmet, missing safety vest, missing harness, no PPE"
+    "control": "edge"
   },
   "variants": [
     {
       "name": "safe_work",
-      "prompt": "A realistic work-at-height safety inspection photo of the same rooftop or elevated work area. Preserve the camera angle, roof layout, railings, workers, and background. Preserve the original workwear and PPE exactly. Do not turn workwear into casual clothes. Workers wear helmets, harnesses, and correctly attached lanyards. The site looks organized and compliant."
+      "prompt": "A realistic work-at-height safety inspection photo of the same rooftop or elevated work area. Preserve the camera angle, roof layout, railings, workers, and background. Workers wear helmets, harnesses, and correctly attached lanyards. The site looks organized and compliant."
     },
     {
       "name": "missing_helmet",
-      "prompt": "A realistic work-at-height safety inspection photo of the same rooftop or elevated work area. Preserve the camera angle, roof layout, railings, workers, and background. Preserve the original workwear and PPE exactly except for the intended violation. Do not turn workwear into casual clothes. Show one worker without a hard hat while others remain properly equipped, creating a clear PPE violation. No fall, no injury, no text overlay."
+      "prompt": "A realistic work-at-height safety inspection photo of the same rooftop or elevated work area. Preserve the camera angle, roof layout, railings, workers, and background. Show one worker without a hard hat while others remain properly equipped, creating a clear PPE violation. No fall, no injury, no text overlay."
     },
     {
       "name": "incorrect_lanyard",
-      "prompt": "A realistic work-at-height safety inspection photo of the same rooftop or elevated work area. Preserve the camera angle, roof layout, railings, workers, and background. Preserve the original workwear and PPE exactly except for the intended violation. Do not turn workwear into casual clothes. Show one worker's safety lanyard incorrectly attached to an unsuitable low rail or loose temporary point instead of a proper anchor. No red circle, no arrow, no fall, no injury."
+      "prompt": "A realistic work-at-height safety inspection photo of the same rooftop or elevated work area. Preserve the camera angle, roof layout, railings, workers, and background. Show one worker's safety lanyard incorrectly attached to an unsuitable low rail or loose temporary point instead of a proper anchor. No red circle, no arrow, no fall, no injury."
     },
     {
       "name": "rainy_slippery",
-      "prompt": "A realistic rainy work-at-height safety inspection photo of the same rooftop or elevated work area. Preserve the camera angle, roof layout, railings, workers, and background. Preserve the original workwear and PPE exactly. Do not turn workwear into casual clothes. Add wet slippery roof panels, rain, damp clothing, and cautious worker posture. No fall, no injury, no text overlay."
+      "prompt": "A realistic rainy work-at-height safety inspection photo of the same rooftop or elevated work area. Preserve the camera angle, roof layout, railings, workers, and background. Add wet slippery roof panels, rain, damp clothing, and cautious worker posture. No fall, no injury, no text overlay."
     },
     {
       "name": "strong_wind",
-      "prompt": "A realistic strong-wind work-at-height safety inspection photo of the same rooftop or elevated work area. Preserve the camera angle, roof layout, railings, workers, and background. Preserve the original workwear and PPE exactly. Do not turn workwear into casual clothes. Show clothing, straps, and lanyards fluttering in the wind, with cautious stable worker posture. No fall, no injury, no text overlay."
+      "prompt": "A realistic strong-wind work-at-height safety inspection photo of the same rooftop or elevated work area. Preserve the camera angle, roof layout, railings, workers, and background. Show clothing, straps, and lanyards fluttering in the wind, with cautious stable worker posture. No fall, no injury, no text overlay."
     }
   ]
 }

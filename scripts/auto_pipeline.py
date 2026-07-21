@@ -120,6 +120,7 @@ def build_transfer_specs(
     variants = transfer_template.get("variants", [])
     if not variants:
         raise ValueError("Transfer template has no variants.")
+
     default_negative_prompt = defaults.get("negative_prompt", "")
 
     specs = []
@@ -127,22 +128,22 @@ def build_transfer_specs(
         variant_name = slugify(variant["name"])
         sample_name = f"{run_name}_{index:02d}_{variant_name}"
         control_name = defaults.get("control", "edge")
-        variant_negative_prompt = variant.get("negative_prompt", "")
-        if default_negative_prompt and variant_negative_prompt:
-            negative_prompt = f"{default_negative_prompt}. {variant_negative_prompt}"
-        else:
-            negative_prompt = variant_negative_prompt or default_negative_prompt
+        prompt = variant["prompt"]
+        negative_prompt = variant.get("negative_prompt", default_negative_prompt)
+        if default_negative_prompt and variant.get("negative_prompt"):
+            negative_prompt = f"{default_negative_prompt}. {variant['negative_prompt']}"
         spec = {
             "name": sample_name,
-            "prompt": variant["prompt"],
-            "negative_prompt": negative_prompt,
+            "prompt": prompt,
             "video_path": str(processed_image),
             "num_video_frames_per_chunk": defaults.get("num_video_frames_per_chunk", 1),
             "max_frames": defaults.get("max_frames", 1),
             "seed": defaults.get("seed", 42),
             "num_steps": defaults.get("num_steps", 20),
-            control_name: {},
         }
+        if negative_prompt:
+            spec["negative_prompt"] = negative_prompt
+        spec[control_name] = {}
         config_path = config_dir / f"{index:02d}_{variant_name}.json"
         write_json(config_path, spec)
         specs.append(
@@ -151,7 +152,7 @@ def build_transfer_specs(
                 "name": variant_name,
                 "config": str(config_path),
                 "sample_name": sample_name,
-                "prompt": variant["prompt"],
+                "prompt": prompt,
             }
         )
     return specs

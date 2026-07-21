@@ -33,6 +33,28 @@ auto 建立 run_XXX 任務資料夾
 
 Predict 預設是關閉的，因為影片生成較耗時。建議先用 Transfer 產生多張圖片，確認哪幾張有展示價值後，再開 Predict。
 
+## 開始之前
+
+這個 repo 不是獨立可執行的完整專案，請先準備好以下環境：
+
+- `cosmos-lab/auto/` 本身
+- `cosmos-lab/cosmos-transfer2.5/`
+- `cosmos-lab/cosmos-predict2.5/`，如果你要跑 Predict
+- NVIDIA GPU 與可用的 CUDA 環境
+- 對應的 Python 虛擬環境與依賴套件
+- Hugging Face 登入與快取資料夾
+
+建議的目錄結構如下：
+
+```text
+/path/to/cosmos-lab/
+  auto/
+  cosmos-transfer2.5/
+  cosmos-predict2.5/
+```
+
+如果核心 repo 不在這個位置，`auto/scripts/auto_pipeline.py` 會找不到它們。
+
 ## 這個 repo 和核心 repo 的關係
 
 你需要把這個 repo 放在 `cosmos-lab` 同一層，讓腳本知道去哪裡找核心 repo。
@@ -40,7 +62,7 @@ Predict 預設是關閉的，因為影片生成較耗時。建議先用 Transfer
 建議目錄長這樣：
 
 ```text
-/home/itri/Desktop/ccchang/cosmos-lab/
+/path/to/cosmos-lab/
   auto/
   cosmos-transfer2.5/
   cosmos-predict2.5/
@@ -61,6 +83,29 @@ Predict 預設是關閉的，因為影片生成較耗時。建議先用 Transfer
 
 所以如果核心 repo 不在預期位置，流程就會失敗。
 
+## 這個 repo 不包含什麼
+
+這個 repo 只保留流程、模板和說明，不會包含：
+
+- Cosmos Transfer / Predict 本體
+- 模型權重
+- `runs/` 內的執行紀錄
+- `input/` 內的測試圖片
+- Hugging Face token
+- 巨大的輸出影片或圖片
+
+如果你要把它當成保存檔，GitHub 上建議保留這類內容：
+
+- `README.md`
+- `WEATHER_12COMBO_GUIDE.md`
+- `scripts/*.py`
+- `templates/**/*.json`
+- `.gitignore`
+- `input/` 空資料夾
+- `runs/` 空資料夾
+
+為了讓空資料夾也能被版本控制，通常會在裡面放 `.gitkeep` 或其他占位檔。
+
 ## 資料夾結構
 
 ```text
@@ -80,8 +125,8 @@ auto/
     predict/
       simple_motion.json
 
-  input/                      # 本機放圖用，不上傳 GitHub
-  runs/                       # 每次任務輸出，不上傳 GitHub
+  input/                      # 保留資料夾本身，但內容清空
+  runs/                       # 保留資料夾本身，但內容清空
 ```
 
 每次執行會建立：
@@ -112,20 +157,20 @@ runs/run_001_task_name/
 在跑任何東西之前，先確認這些路徑存在：
 
 ```bash
-ls /home/itri/Desktop/ccchang/cosmos-lab/cosmos-transfer2.5
-ls /home/itri/Desktop/ccchang/cosmos-lab/cosmos-predict2.5
+ls /path/to/cosmos-lab/cosmos-transfer2.5
+ls /path/to/cosmos-lab/cosmos-predict2.5
 ```
 
 如果你只想跑 Transfer，也至少要有：
 
 ```bash
-ls /home/itri/Desktop/ccchang/cosmos-lab/cosmos-transfer2.5
+ls /path/to/cosmos-lab/cosmos-transfer2.5
 ```
 
 ### 2. 只建立資料夾和設定檔，不真的跑 Cosmos
 
 ```bash
-cd /home/itri/Desktop/ccchang/cosmos-lab
+cd /path/to/cosmos-lab
 cosmos-predict2.5/.venv/bin/python auto/scripts/auto_pipeline.py \
   --input /path/to/image.png \
   --task fire_extinguisher \
@@ -135,7 +180,7 @@ cosmos-predict2.5/.venv/bin/python auto/scripts/auto_pipeline.py \
 ### 3. 只跑 Transfer，不跑 Predict
 
 ```bash
-cd /home/itri/Desktop/ccchang/cosmos-lab
+cd /path/to/cosmos-lab
 cosmos-predict2.5/.venv/bin/python auto/scripts/auto_pipeline.py \
   --input /path/to/image.png \
   --task fire_extinguisher \
@@ -146,7 +191,7 @@ cosmos-predict2.5/.venv/bin/python auto/scripts/auto_pipeline.py \
 ### 4. 跑 Transfer，並把 Transfer 產出的圖片交給 Predict 生成影片
 
 ```bash
-cd /home/itri/Desktop/ccchang/cosmos-lab
+cd /path/to/cosmos-lab
 cosmos-predict2.5/.venv/bin/python auto/scripts/auto_pipeline.py \
   --input /path/to/image.png \
   --task fire_extinguisher \
