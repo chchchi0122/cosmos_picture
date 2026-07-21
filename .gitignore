@@ -1,9 +1,4 @@
-.DS_Store
+input/
+runs/
 __pycache__/
 *.pyc
-*.pyo
-*.log
-runs/
-.hf-home/
-.ffmpeg-runtime/
-.conda-pkgs/

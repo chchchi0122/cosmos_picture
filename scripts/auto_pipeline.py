@@ -2,14 +2,14 @@
 """Run a local Cosmos automation pipeline.
 
 Workflow:
-1. Copy one input image into a numbered `runs/` folder.
+1. Copy one input image into a numbered auto/runs folder.
 2. Preprocess it to 1280x704.
 3. Build one Transfer config per template variant.
 4. Optionally run Transfer.
 5. Optionally run Predict for every image produced by Transfer.
 
-The script is intentionally kept outside `cosmos-predict2.5` and
-`cosmos-transfer2.5` so the core repositories do not need source edits.
+The script is intentionally kept outside cosmos-predict2.5 and
+cosmos-transfer2.5 so the core repositories do not need source edits.
 """
 
 from __future__ import annotations
@@ -132,7 +132,7 @@ def build_transfer_specs(
             "video_path": str(processed_image),
             "num_video_frames_per_chunk": defaults.get("num_video_frames_per_chunk", 1),
             "max_frames": defaults.get("max_frames", 1),
-            "seed": defaults.get("seed", 42) + index - 1,
+            "seed": defaults.get("seed", 42),
             "num_steps": defaults.get("num_steps", 20),
             control_name: {},
         }

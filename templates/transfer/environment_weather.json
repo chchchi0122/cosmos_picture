@@ -1,0 +1,28 @@
+{
+  "description": "環境天氣與時段變化。適合工廠、大廳、戶外現場等場景。",
+  "defaults": {
+    "seed": 42,
+    "num_steps": 20,
+    "num_video_frames_per_chunk": 1,
+    "max_frames": 1,
+    "control": "edge"
+  },
+  "variants": [
+    {
+      "name": "sunny_day",
+      "prompt": "A realistic daylight version of the same scene. Preserve the camera angle, layout, architecture, objects, people, clothing, and main visual structure. Keep the same people, wardrobe, helmets, vests, bags, logos, and wearable items unchanged. Convert the lighting to clear sunny daytime with natural contrast and bright clean visibility."
+    },
+    {
+      "name": "rainy_day",
+      "prompt": "A realistic rainy daytime version of the same scene. Preserve the camera angle, layout, architecture, objects, people, clothing, and main visual structure. Keep the same people, wardrobe, helmets, vests, bags, logos, and wearable items unchanged. Add wet ground surfaces, soft reflections, overcast light, and visible rain outside if windows or outdoor areas are present."
+    },
+    {
+      "name": "night",
+      "prompt": "A realistic nighttime version of the same scene. Preserve the camera angle, layout, architecture, objects, people, clothing, and main visual structure. Keep the same people, wardrobe, helmets, vests, bags, logos, and wearable items unchanged. Convert the scene to night with artificial lighting, darker exterior areas, and believable indoor illumination."
+    },
+    {
+      "name": "foggy_morning",
+      "prompt": "A realistic foggy morning version of the same scene. Preserve the camera angle, layout, architecture, objects, people, clothing, and main visual structure. Keep the same people, wardrobe, helmets, vests, bags, logos, and wearable items unchanged. Add soft low-contrast lighting, mild haze, and reduced distant visibility."
+    }
+  ]
+}
